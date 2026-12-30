@@ -46,7 +46,7 @@ def clarify_with_user(state: AgentState) -> Command[Literal["write_research_brie
     # Invoke the model with clarification instructions
     response = structured_output_model.invoke([
         HumanMessage(content=clarify_with_user_instructions.format(
-            messages=get_buffer_string(messages=state["messages"]), 
+            messages=get_buffer_string(messages=state["messages"]),
             date=get_today_str()
         ))
     ])
@@ -54,12 +54,12 @@ def clarify_with_user(state: AgentState) -> Command[Literal["write_research_brie
     # Route based on clarification need
     if response.need_clarification:
         return Command(
-            goto=END, 
+            goto=END,
             update={"messages": [AIMessage(content=response.question)]}
         )
     else:
         return Command(
-            goto="write_research_brief", 
+            goto="write_research_brief",
             update={"messages": [AIMessage(content=response.verification)]}
         )
 
